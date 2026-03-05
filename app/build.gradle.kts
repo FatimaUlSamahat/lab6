@@ -44,3 +44,16 @@ dependencies {
     androidTestImplementation(libs.espresso.core)
 
 }
+
+tasks.register<Javadoc>("generateJavadocs") {
+    // FileTree required (NOT files(...))
+    source = fileTree("src/main/java") {
+        include("com/example/lab5_starter/City.java")
+        include("com/example/lab5_starter/CityList.java")
+    }
+
+    destinationDir = file("$projectDir/javadocs")
+
+    isFailOnError = false
+    options.encoding = "UTF-8"
+}
